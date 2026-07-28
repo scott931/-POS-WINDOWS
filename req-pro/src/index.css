@@ -1,0 +1,111 @@
+@import './theme/gradients.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-font: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html {
+    font-family: var(--app-font);
+    font-size: 15px;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased font-sans text-base;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-base font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-sm;
+    background: var(--gradient-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--gradient-primary-hover);
+  }
+  .btn-secondary {
+    @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-sm {
+    @apply px-3 py-2 text-sm;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gray-300 px-3 py-2.5 text-base focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+  }
+  .label {
+    @apply block text-base font-medium text-gray-700 mb-1;
+  }
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-gray-200;
+  }
+  table.data-table {
+    @apply w-full text-base;
+  }
+  table.data-table thead {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+  table.data-table th {
+    @apply px-4 py-3 text-left text-sm font-semibold text-gray-600 uppercase tracking-wider;
+  }
+  table.data-table td {
+    @apply px-4 py-3 border-b border-gray-100;
+  }
+  table.data-table tbody tr:hover {
+    @apply bg-gray-50;
+  }
+
+  .login-input {
+    @apply w-full rounded-xl border-0 bg-white px-4 py-2.5 text-sm text-gray-900 shadow-sm ring-1 ring-gray-200 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+
+  .login-submit-btn {
+    @apply w-full rounded-xl py-2.5 text-sm font-semibold text-white transition-all disabled:opacity-60;
+    background: var(--gradient-primary);
+    box-shadow: 0 10px 24px -8px rgba(41, 98, 255, 0.55);
+  }
+
+  .login-submit-btn:hover:not(:disabled) {
+    background: var(--gradient-primary-hover);
+    box-shadow: 0 14px 28px -8px rgba(41, 98, 255, 0.65);
+    transform: translateY(-1px);
+  }
+
+  .login-divider {
+    @apply relative text-center text-sm text-gray-400;
+  }
+
+  .login-divider::before,
+  .login-divider::after {
+    content: '';
+    @apply absolute top-1/2 h-px w-[38%] bg-gray-200;
+  }
+
+  .login-divider::before {
+    left: 0;
+  }
+
+  .login-divider::after {
+    right: 0;
+  }
+
+  .login-divider span {
+    @apply relative bg-[#f7f7f8] px-3;
+  }
+
+  .login-demo-btn {
+    @apply rounded-lg bg-white px-2 py-2 text-xs font-medium text-gray-600 shadow-sm ring-1 ring-gray-200 transition-all hover:text-brand-600 hover:ring-brand-300 hover:shadow-md;
+  }
+}

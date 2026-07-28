@@ -1,0 +1,25 @@
+<UserControl x:Class="ReqPro.Views.SuppliersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <DockPanel Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Content="+ Add Supplier" Style="{StaticResource PrimaryButton}" Click="Add_Click"/>
+            <StackPanel>
+                <TextBlock Text="Suppliers" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Supplier database, contacts, payment terms" FontSize="15" Foreground="#6B7280"/>
+            </StackPanel>
+        </DockPanel>
+        <Border Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="SupplierGrid" MinHeight="420" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="90"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Contact" Binding="{Binding ContactPerson}" Width="*"/>
+                    <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="130"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                    <DataGridTextColumn Header="Terms" Binding="{Binding PaymentTerms}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </StackPanel>
+</UserControl>

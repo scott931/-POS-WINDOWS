@@ -1,0 +1,16 @@
+<Window x:Class="ReqPro.Dialogs.StockAdjustmentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stock Adjustment" Height="320" Width="420" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20">
+        <TextBlock Text="Create Stock Adjustment" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,16"/>
+        <TextBlock Text="Item" FontSize="14"/><ComboBox x:Name="ItemBox" Margin="0,4,0,12"/>
+        <TextBlock Text="Type" FontSize="14"/><ComboBox x:Name="TypeBox" Margin="0,4,0,12"/>
+        <TextBlock Text="Quantity (+/-)" FontSize="14"/><TextBox x:Name="QtyBox" Text="0" Margin="0,4,0,12"/>
+        <TextBlock Text="Reason *" FontSize="14"/><TextBox x:Name="ReasonBox" Margin="0,4,0,16"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Click="Cancel_Click" Margin="0,0,8,0"/>
+            <Button Content="Submit" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

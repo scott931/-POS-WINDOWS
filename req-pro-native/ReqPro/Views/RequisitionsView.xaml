@@ -1,0 +1,34 @@
+<UserControl x:Class="ReqPro.Views.RequisitionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <DockPanel Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Content="+ New Requisition" Style="{StaticResource PrimaryButton}" Click="New_Click"/>
+            <StackPanel>
+                <TextBlock Text="Store Requisitions" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Department requests, approval, issuing, actual vs issued" FontSize="15" Foreground="#6B7280"/>
+            </StackPanel>
+        </DockPanel>
+        <WrapPanel Margin="0,0,0,12">
+            <Button Content="All" Tag="" Style="{StaticResource SecondaryButton}" Margin="0,0,4,4" Click="Filter_Click"/>
+            <Button Content="Pending" Tag="pending" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="Approved" Tag="approved" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="Issued" Tag="issued" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="View Detail" Style="{StaticResource SecondaryButton}" Margin="16,0,4,4" Click="View_Click"/>
+            <Button Content="Approve" Style="{StaticResource PrimaryButton}" Margin="4,0,4,4" Click="Approve_Click"/>
+            <Button Content="Reject" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Reject_Click"/>
+            <Button Content="Issue Stock" Style="{StaticResource PrimaryButton}" Margin="4,0,4,4" Click="Issue_Click"/>
+        </WrapPanel>
+        <Border Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="ReqGrid" MinHeight="420">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="REQ #" Binding="{Binding ReqNumber}" Width="120"/>
+                    <DataGridTextColumn Header="Department" Binding="{Binding CostCentreName}" Width="*"/>
+                    <DataGridTextColumn Header="Date" Binding="{Binding RequestDate}" Width="110"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="130"/>
+                    <DataGridTextColumn Header="Purpose" Binding="{Binding Purpose}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </StackPanel>
+</UserControl>

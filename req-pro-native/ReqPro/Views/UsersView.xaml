@@ -1,0 +1,17 @@
+<UserControl x:Class="ReqPro.Views.UsersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <DockPanel Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Content="+ Add User" Style="{StaticResource PrimaryButton}" Click="AddUser_Click"/>
+            <StackPanel>
+                <TextBlock Text="User Management" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Role-based access control" FontSize="15" Foreground="#6B7280"/>
+            </StackPanel>
+        </DockPanel>
+        <TextBlock x:Name="AccessText" Text="Access denied — Admin only" Visibility="Collapsed" HorizontalAlignment="Center" Margin="40" Foreground="#6B7280"/>
+        <Border Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="UserGrid" MinHeight="400" AutoGenerateColumns="True" IsReadOnly="True"/>
+        </Border>
+    </StackPanel>
+</UserControl>

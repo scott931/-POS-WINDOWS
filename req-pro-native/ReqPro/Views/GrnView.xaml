@@ -1,0 +1,39 @@
+<UserControl x:Class="ReqPro.Views.GrnView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <DockPanel Margin="0,0,0,16">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="+ New GRN" Style="{StaticResource PrimaryButton}" Click="NewGrn_Click"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Goods Received Notes" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Receive goods, quality control, approval workflow" FontSize="15" Foreground="#6B7280"/>
+            </StackPanel>
+        </DockPanel>
+        <WrapPanel Margin="0,0,0,12">
+            <Button Content="All" Tag="" Style="{StaticResource SecondaryButton}" Margin="0,0,4,4" Click="Filter_Click"/>
+            <Button Content="Draft" Tag="draft" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="Pending" Tag="pending_approval" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="Approved" Tag="approved" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="Finalized" Tag="finalized" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Filter_Click"/>
+            <Button Content="View" Style="{StaticResource SecondaryButton}" Margin="16,0,4,4" Click="View_Click"/>
+            <Button Content="Submit" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Submit_Click"/>
+            <Button Content="Approve" Style="{StaticResource PrimaryButton}" Margin="4,0,4,4" Click="Approve_Click"/>
+            <Button Content="Reject" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Reject_Click"/>
+            <Button Content="Finalize" Style="{StaticResource PrimaryButton}" Margin="4,0,4,4" Click="Finalize_Click"/>
+        </WrapPanel>
+        <Border Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="GrnGrid" MinHeight="420">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="GRN #" Binding="{Binding GrnNumber}" Width="120"/>
+                    <DataGridTextColumn Header="Supplier" Binding="{Binding SupplierName}" Width="*"/>
+                    <DataGridTextColumn Header="Delivery" Binding="{Binding DeliveryDate}" Width="110"/>
+                    <DataGridTextColumn Header="Invoice" Binding="{Binding InvoiceNumber}" Width="100"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="130"/>
+                    <DataGridTextColumn Header="Amount" Binding="{Binding TotalAmount, StringFormat=C0}" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </StackPanel>
+</UserControl>

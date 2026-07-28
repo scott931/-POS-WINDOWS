@@ -1,0 +1,83 @@
+/* Palette sampled from gradientw.jpg */
+:root {
+  --brand-cyan: #00e5ff;
+  --brand-sky: #80d8ff;
+  --brand-blue: #2962ff;
+  --brand-indigo: #311b92;
+  --brand-violet: #b388ff;
+  --brand-magenta: #ff4081;
+
+  --gradient-bg: linear-gradient(
+    135deg,
+    rgba(49, 27, 146, 0.82) 0%,
+    rgba(41, 98, 255, 0.62) 42%,
+    rgba(0, 229, 255, 0.38) 100%
+  );
+  --gradient-sidebar: linear-gradient(180deg, #311b92 0%, #2962ff 52%, #1e3a8a 100%);
+  --gradient-primary: linear-gradient(135deg, #2962ff 0%, #00b8d4 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%);
+  --gradient-accent: linear-gradient(135deg, #2962ff 0%, #b388ff 55%, #7c3aed 100%);
+  --gradient-titlebar: linear-gradient(90deg, #311b92 0%, #2962ff 100%);
+}
+
+.bg-brand-image {
+  background-image: var(--gradient-bg), url('../gradientw.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-sidebar-gradient {
+  background: var(--gradient-sidebar);
+}
+
+.bg-titlebar-gradient {
+  background: var(--gradient-titlebar);
+}
+
+.btn-gradient {
+  background: var(--gradient-primary);
+}
+
+.btn-gradient:hover:not(:disabled) {
+  background: var(--gradient-primary-hover);
+}
+
+.text-on-gradient {
+  color: #e0f2fe;
+}
+
+.text-on-gradient-muted {
+  color: #bae6fd;
+}
+
+/* Split-card login shell (reference design) */
+.login-shell {
+  background: linear-gradient(145deg, #2d1f1a 0%, #1a1520 45%, #311b92 100%);
+}
+
+.login-card {
+  background: #ffffff;
+  border-radius: 2rem;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.login-form-panel {
+  background: #f7f7f8;
+}
+
+.login-hero-panel {
+  background-image: var(--gradient-bg), url('../gradientw.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.login-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(49, 27, 146, 0.15) 0%,
+    rgba(30, 27, 75, 0.35) 50%,
+    rgba(15, 10, 40, 0.72) 100%
+  );
+}

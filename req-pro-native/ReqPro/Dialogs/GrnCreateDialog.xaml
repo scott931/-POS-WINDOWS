@@ -1,0 +1,53 @@
+<Window x:Class="ReqPro.Dialogs.GrnCreateDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create GRN" Height="620" Width="780" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="New Goods Received Note" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,16"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Supplier *" FontSize="14"/><ComboBox x:Name="SupplierBox" Margin="0,4,0,8"/>
+                <TextBlock Text="Delivery Date" FontSize="14"/><DatePicker x:Name="DeliveryDatePicker" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="4,0">
+                <TextBlock Text="Invoice Number" FontSize="14"/><TextBox x:Name="InvoiceBox" Margin="0,4,0,8"/>
+                <TextBlock Text="Transport (KES)" FontSize="14"/><TextBox x:Name="TransportBox" Text="0" Margin="0,4,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                <TextBlock Text="Insurance (KES)" FontSize="14"/><TextBox x:Name="InsuranceBox" Text="0" Margin="0,4,0,8"/>
+                <TextBlock Text="Tax (KES)" FontSize="14"/><TextBox x:Name="TaxBox" Text="0" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="2" Margin="0,16,0,0">
+            <TextBlock Text="Line Items" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <ComboBox x:Name="ItemBox" Width="280" Margin="0,0,8,0"/>
+                <Button Content="+ Add Item" Style="{StaticResource SecondaryButton}" Click="AddLine_Click" Margin="0,0,8,0"/>
+                <Button Content="Remove" Style="{StaticResource SecondaryButton}" Click="RemoveLine_Click"/>
+            </StackPanel>
+            <DataGrid x:Name="LinesGrid" MinHeight="180" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Item" Binding="{Binding ItemName}" Width="*" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Received" Binding="{Binding ReceivedQty}" Width="80"/>
+                    <DataGridTextColumn Header="Rejected" Binding="{Binding RejectedQty}" Width="80"/>
+                    <DataGridTextColumn Header="Unit Price" Binding="{Binding UnitPrice}" Width="90"/>
+                    <DataGridTextColumn Header="Batch" Binding="{Binding BatchNumber}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBox x:Name="NotesBox" Margin="0,8,0,0" Height="50" TextWrapping="Wrap" AcceptsReturn="True" Tag="Notes"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Click="Cancel_Click" Margin="0,0,8,0"/>
+            <Button Content="Save GRN" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

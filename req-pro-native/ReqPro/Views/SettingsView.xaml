@@ -1,0 +1,29 @@
+<UserControl x:Class="ReqPro.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="560">
+        <TextBlock Text="Settings" FontSize="22" FontWeight="Bold"/>
+        <TextBlock Text="System configuration" FontSize="15" Foreground="#6B7280" Margin="0,0,0,16"/>
+        <Border Style="{StaticResource CardBorder}">
+            <StackPanel>
+                <TextBlock Text="Company Name" FontSize="14"/><TextBox x:Name="CompanyBox" Margin="0,4,0,12"/>
+                <TextBlock Text="Branch Name" FontSize="14"/><TextBox x:Name="BranchBox" Margin="0,4,0,12"/>
+                <TextBlock Text="Branch Code" FontSize="14"/><TextBox x:Name="BranchCodeBox" Margin="0,4,0,12"/>
+                <TextBlock Text="Stock Valuation" FontSize="14"/>
+                <ComboBox x:Name="ValuationBox" Margin="0,4,0,12">
+                    <ComboBoxItem Content="Weighted Average"/>
+                    <ComboBoxItem Content="FIFO"/>
+                </ComboBox>
+                <CheckBox x:Name="LowStockCheck" Content="Enable low stock alerts" Margin="0,0,0,12"/>
+                <TextBlock Text="Database Path" FontSize="14"/><TextBox x:Name="DbPathText" IsReadOnly="True" Margin="0,4,0,12"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Save Settings" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+                    <TextBlock x:Name="SavedText" Text="Saved" Foreground="#16A34A" VerticalAlignment="Center" Margin="12,0,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardBorder}" Margin="0,16,0,0">
+            <TextBlock Text="REQ PRO Native v1.0.0 · WPF · .NET 8 · SQLite · Offline-first" Foreground="#6B7280" FontSize="14"/>
+        </Border>
+    </StackPanel>
+</UserControl>

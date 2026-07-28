@@ -1,0 +1,27 @@
+<UserControl x:Class="ReqPro.Views.StockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <DockPanel Margin="0,0,0,16">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="New Adjustment" Style="{StaticResource PrimaryButton}" Click="Adjust_Click" Margin="0,0,8,0"/>
+                <Button Content="Approve Adjustment" Style="{StaticResource SecondaryButton}" Click="ApproveAdjust_Click"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Stock Management" FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Inventory, valuation, aging, adjustments" FontSize="15" Foreground="#6B7280"/>
+            </StackPanel>
+        </DockPanel>
+        <WrapPanel Margin="0,0,0,12">
+            <Button Content="Inventory" Tag="inventory" Style="{StaticResource PrimaryButton}" Margin="0,0,4,4" Click="Tab_Click"/>
+            <Button Content="Valuation" Tag="valuation" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Tab_Click"/>
+            <Button Content="Aging" Tag="aging" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Tab_Click"/>
+            <Button Content="Adjustments" Tag="adjustments" Style="{StaticResource SecondaryButton}" Margin="4,0,4,4" Click="Tab_Click"/>
+            <CheckBox x:Name="LowStockCheck" Content="Low stock only" VerticalAlignment="Center" Margin="16,0,0,0"
+                      Checked="LowStockCheck_Changed" Unchecked="LowStockCheck_Changed"/>
+        </WrapPanel>
+        <Border Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="ContentGrid" MinHeight="420" AutoGenerateColumns="True"/>
+        </Border>
+    </StackPanel>
+</UserControl>
